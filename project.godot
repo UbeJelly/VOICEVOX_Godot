@@ -12,10 +12,11 @@ config_version=5
 
 config/name="VOICEVOX_Godot"
 config/description="Godot API wrapper for VOICEVOX"
-config/tags=PackedStringArray("priority", "wip")
+config/tags=PackedStringArray("completed", "done", "priority")
 run/main_scene="uid://3vwrt8keodqd"
-config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="uid://ckvm6x48uasqo"
+config/windows_native_icon="res://icon.ico"
 
 [display]
 

@@ -1,4 +1,7 @@
 class_name VOICEVOXClient extends HTTPRequest
+## A VOICEVOX API client that listens to [url]http://127.0.0.1:50021[/url] and serves API requests.
+##
+## Mainly used for synthesizing speeches but can also hold technical data for synthesis and speakers.
 
 #region Variables
 enum Get {
@@ -72,6 +75,7 @@ const headers: Dictionary = { "header": "Content-Type: application/json", "accep
 var url: String = "http://{host}:{port}".format(listens)
 var query: int = 0
 
+#region Schemas
 ## INFO: Schemas - the data containers for POST and GET requests
 @onready var accent_phrases := AccentPhrases.new()
 @onready var added_preset := AddPreset.new()
@@ -105,6 +109,7 @@ var query: int = 0
 @onready var user_dict := UserDict.new()
 @onready var validate_kana := ValidateKana.new()
 @onready var version := Version.new()
+#endregion
 
 ## INFO: Sub nodes
 @onready var audio_stream_player := $AudioStreamPlayer
