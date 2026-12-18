@@ -828,13 +828,13 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 
 	if print_result == true:
 		if result == RESULT_SUCCESS:
-			print("✓ HTTP request result code: %s" % _get_result(result))
+			print("✓ HTTP request result code: %s" % find_key(get_native_enum_dict("HTTPRequest", "Result"), result))
 		else:
-			print("❌ HTTP request failed. Error: %s" % _get_result(result))
+			print("❌ HTTP request failed. Error: %s" % find_key(get_native_enum_dict("HTTPRequest", "Result"), result))
 	
 	if response_code == HTTPClient.RESPONSE_OK:
 		if print_response == true:
-			print("✓ HTTP request response code: %s\n" % _get_response(response_code))
+			print("✓ HTTP request response code: %s\n" % find_key(get_native_enum_dict("HTTPClient", "ResponseCode"), response_code))
 
 		match query:
 			Get.SPEAKERS:
@@ -994,7 +994,7 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 
 	else:
 		if print_response == true:
-			print("❌ HTTP request response code: %s\n" % _get_response(response_code))
+			print("❌ HTTP request response code: %s\n" % find_key(get_native_enum_dict("HTTPClient", "ResponseCode"), response_code))
 		if response_code == HTTPClient.RESPONSE_NO_CONTENT:
 			match query:
 				Get.DELETE_PRESET:
@@ -1067,93 +1067,25 @@ func _parse_JSON(body: PackedByteArray) -> Variant:
 		return {}
 
 
-## Returns a readable result code in.
-## [param id] is the result code/id.
-func _get_result(id: int) -> String:
-	var status: String = ""
-	match id:
-		0: status = "RESULT_SUCCESS"
-		1: status = "RESULT_CHUNKED_BODY_SIZE_MISMATCH"
-		2: status = "RESULT_CANT_CONNECT"
-		3: status = "RESULT_CANT_RESOLVE"
-		4: status = "RESULT_CONNECTION_ERROR"
-		5: status = "RESULT_TLS_HANDSHAKE_ERROR"
-		6: status = "RESULT_NO_RESPONSE"
-		7: status = "RESULT_BODY_SIZE_LIMIT_EXCEEDED"
-		8: status = "RESULT_BODY_DECOMPRESS_FAILED"
-		9: status = "RESULT_REQUEST_FAILED"
-		10: status = "RESULT_DOWNLOAD_FILE_CANT_OPEN"
-		11: status = "RESULT_DOWNLOAD_FILE_WRITE_ERROR"
-		12: status = "RESULT_REDIRECT_LIMIT_REACHED"
-		13: status = "RESULT_TIMEOUT"
-	return status
+## Get the key String from a Dictionary.
+## [param dictionary] Is the Dictionary to get keys from.
+## [param value] Is the value of the key in this Dictionary.
+func find_key(dictionary: Dictionary, value: int) -> String:
+	for key in dictionary.keys():
+		if dictionary.get(key) == value:
+			return key
+	return ""
 
 
-## Returns a readable response code.
-## [param id] is the response code/id.
-func _get_response(id: int) -> String:
-	var status: String = ""
-	match id:
-		100: status = "RESPONSE_CONTINUE"
-		101: status = "RESPONSE_SWITCHING_PROTOCOLS"
-		102: status = "RESPONSE_PROCESSING"
-		200: status = "RESPONSE_OK"
-		201: status = "RESPONSE_CREATED"
-		202: status = "RESPONSE_ACCEPTED"
-		203: status = "RESPONSE_NON_AUTHORITATIVE_INFORMATION"
-		204: status = "RESPONSE_NO_CONTENT"
-		205: status = "RESPONSE_RESET_CONTENT"
-		206: status = "RESPONSE_PARTIAL_CONTENT"
-		207: status = "RESPONSE_MULTI_STATUS"
-		208: status = "RESPONSE_ALREADY_REPORTED"
-		226: status = "RESPONSE_IM_USED"
-		300: status = "RESPONSE_MULTIPLE_CHOICES"
-		301: status = "RESPONSE_MOVED_PERMANENTLY"
-		302: status = "RESPONSE_FOUND"
-		303: status = "RESPONSE_SEE_OTHER"
-		304: status = "RESPONSE_NOT_MODIFIED"
-		305: status = "RESPONSE_USE_PROXY"
-		306: status = "RESPONSE_SWITCH_PROXY"
-		307: status = "RESPONSE_TEMPORARY_REDIRECT"
-		308: status = "RESPONSE_PERMANENT_REDIRECT"
-		400: status = "RESPONSE_BAD_REQUEST"
-		401: status = "RESPONSE_UNAUTHORIZED"
-		402: status = "RESPONSE_PAYMENT_REQUIRED"
-		403: status = "RESPONSE_FORBIDDEN"
-		404: status = "RESPONSE_NOT_FOUND"
-		405: status = "RESPONSE_METHOD_NOT_ALLOWED"
-		406: status = "RESPONSE_NOT_ACCEPTABLE"
-		407: status = "RESPONSE_PROXY_AUTHENTICATION_REQUIRED"
-		408: status = "RESPONSE_REQUEST_TIMEOUT"
-		409: status = "RESPONSE_CONFLICT"
-		410: status = "RESPONSE_GONE"
-		411: status = "RESPONSE_LENGTH_REQUIRED"
-		412: status = "RESPONSE_PRECONDITION_FAILED"
-		413: status = "RESPONSE_REQUEST_ENTITY_TOO_LARGE"
-		414: status = "RESPONSE_REQUEST_URI_TOO_LONG"
-		415: status = "RESPONSE_UNSUPPORTED_MEDIA_TYPE"
-		416: status = "RESPONSE_REQUESTED_RANGE_NOT_SATISFIABLE"
-		417: status = "RESPONSE_EXPECTATION_FAILED"
-		418: status = "RESPONSE_IM_A_TEAPOT"
-		421: status = "RESPONSE_MISDIRECTED_REQUEST"
-		422: status = "RESPONSE_UNPROCESSABLE_ENTITY"
-		423: status = "RESPONSE_LOCKED"
-		424: status = "RESPONSE_FAILED_DEPENDENCY"
-		426: status = "RESPONSE_UPGRADE_REQUIRED"
-		428: status = "RESPONSE_PRECONDITION_REQUIRED"
-		429: status = "RESPONSE_TOO_MANY_REQUESTS"
-		431: status = "RESPONSE_REQUEST_HEADER_FIELDS_TOO_LARGE"
-		451: status = "RESPONSE_UNAVAILABLE_FOR_LEGAL_REASONS"
-		500: status = "RESPONSE_INTERNAL_SERVER_ERROR"
-		501: status = "RESPONSE_NOT_IMPLEMENTED"
-		502: status = "RESPONSE_BAD_GATEWAY"
-		503: status = "RESPONSE_SERVICE_UNAVAILABLE"
-		504: status = "RESPONSE_GATEWAY_TIMEOUT"
-		505: status = "RESPONSE_HTTP_VERSION_NOT_SUPPORTED"
-		506: status = "RESPONSE_VARIANT_ALSO_NEGOTIATES"
-		507: status = "RESPONSE_INSUFFICIENT_STORAGE"
-		508: status = "RESPONSE_LOOP_DETECTED"
-		510: status = "RESPONSE_NOT_EXTENDED"
-		511: status = "RESPONSE_NETWORK_AUTH_REQUIRED"
-	return status
-#endregion
+## Get the enum from a native class as Dictionary.
+## [param cls] Is the native class where to get the enum from.
+## [param enum_name] Is the name of the enum from this native class.
+func get_native_enum_dict(cls: StringName, enum_name: StringName) -> Dictionary:
+	var result = {}
+	if not ClassDB.class_has_enum(cls, enum_name):
+		print("Class %s does not have %s" % [cls, enum_name])
+		return result
+	var keys = ClassDB.class_get_enum_constants(cls, enum_name)
+	for key in keys:
+		result.set(key, ClassDB.class_get_integer_constant(cls, key))
+	return result
