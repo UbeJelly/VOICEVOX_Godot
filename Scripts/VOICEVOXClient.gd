@@ -30,7 +30,7 @@ const headers: Dictionary = { "header": "Content-Type: application/json", "accep
 @export var print_response: bool = true		## Show or hide the response of requests.
 
 var url: String = "http://{host}:{port}".format(listens)
-var query: int = Data.Schemas.SYNTHESIS
+var query: int = Data.SYNTHESIS
 
 #region Schemas
 ## INFO: Schemas - the data containers for POST and GET requests
@@ -127,32 +127,32 @@ func set_audio_play_settings(volume: float = 1.0) -> void:
 #region Main VOICEVOX API Calls
 ## Requests the available speakers. Receives an Array after request_completed.
 func get_speakers() -> void:
-	query = Data.Schemas.SPEAKERS
+	query = Data.SPEAKERS
 	var endpoint: String = url + "/speakers"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_speakers")
 
 
 ## Set the initial values for speech synthesis query. Receives a Dictionary after request_completed.
 ## [param text] is the text to be spoken by a speech synthesis query.
 ## [param speaker_id] is the id of the speaker that will talk.
 func post_audio_query(text: String, speaker_id: int) -> void:
-	query = Data.Schemas.AUDIO_QUERY
+	query = Data.AUDIO_QUERY
 	var params: Dictionary = { "text": text.uri_encode(), "speaker": speaker_id }
 	var endpoint: String = url + "/audio_query?text={text}&speaker={speaker}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_audio_query")
 
 
 ## Synthesizes the data from audio query. Receives a PackedByteArray after request_completed.
 ## [param audio_query_data] is the data to synthesize speech with.
 func post_synthesis(audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.SYNTHESIS
+	query = Data.SYNTHESIS
 	var params: Dictionary = { "speaker": speaker }
 	var endpoint: String = url + "/synthesis?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(audio_query_data)
 	var error: int = request(endpoint, [headers["header"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_synthesis")
 #endregion
 
 
@@ -161,113 +161,113 @@ func post_synthesis(audio_query_data: Dictionary) -> void:
 ## [param text] is the text to be spoken by a speech synthesis query.
 ## [param preset_id] is the id of a preset to use.
 func post_audio_query_from_preset(text: String, preset_id: int) -> void:
-	query = Data.Schemas.AUDIO_QUERY_FROM_PRESET
+	query = Data.AUDIO_QUERY_FROM_PRESET
 	var params: Dictionary = { "text": text.uri_encode(), "preset": preset_id }
 	var endpoint: String = url + "/audio_query_from_preset?text={text}&preset_id={preset}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_audio_query_from_preset")
 
 
 ## Extracts the accents of phrases from the text.
 ## [param text] is the text to be spoken by a speech synthesis query.
 ## [param speaker_id] is the id of the speaker that will talk.
 func post_accent_phrases(text: String, speaker_id: int) -> void:
-	query = Data.Schemas.ACCENT_PHRASES
+	query = Data.ACCENT_PHRASES
 	var params: Dictionary = { "text": text.uri_encode(), "speaker": speaker_id }
 	var endpoint: String = url + "/accent_phrases?text={text}&speaker={speaker}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_accent_phrases")
 
 
 ## Synthesizes the data from cancelable audio query. Receives a PackedByteArray after request_completed.
 ## [param audio_query_data] is the data to synthesize speech with.
 func post_cancellable_synthesis(audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.CANCELLABLE_SYNTHESIS
+	query = Data.CANCELLABLE_SYNTHESIS
 	var params: Dictionary = { "speaker": speaker }
 	var endpoint: String = url + "/cancellable_synthesis?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(audio_query_data)
 	var error: int = request(endpoint, [headers["header"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_cancellable_synthesis")
 
 
 ## Synthesizes the data from frame audio query. Receives a PackedByteArray after request_completed.
 ## [param frame_audio_query_data] is a Dictionary of FrameAudioQuery to synthesize speech from.
 func post_frame_synthesis(frame_audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.FRAME_SYNTHESIS
+	query = Data.FRAME_SYNTHESIS
 	var params: Dictionary = { "speaker": speaker }
 	var endpoint: String = url + "/frame_synthesis?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(frame_audio_query_data)
 	var error: int = request(endpoint, [headers["header"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_frame_synthesis")
 
 
 ## Get phoneme length and pitch from accent phrases.
 ## [param speaker_id] is the id of the speaker that will talk.
 ## [param accent_phrases_data] is the returned Array from AccentPhrases.
 func post_mora_data(speaker_id: int, accent_phrases_data: Array) -> void:
-	query = Data.Schemas.MORA_DATA
+	query = Data.MORA_DATA
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/mora_data?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(accent_phrases_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_mora_data")
 
 
 ## Get phoneme lengths from accent phrases.
 ## [param speaker_id] is the id of the speaker that will talk.
 ## [param accent_phrases_data] is the returned Array from AccentPhrases.
 func post_mora_length(speaker_id: int, accent_phrases_data: Array) -> void:
-	query = Data.Schemas.MORA_LENGTH
+	query = Data.MORA_LENGTH
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/mora_length?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(accent_phrases_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_mora_length")
 
 
 ## Get phoneme pitch from accent phrases.
 ## [param speaker_id] is the id of the speaker that will talk.
 ## [param accent_phrases_data] is the returned Array from AccentPhrases.
 func post_mora_pitch(speaker_id: int, accent_phrases_data: Array) -> void:
-	query = Data.Schemas.MORA_PITCH
+	query = Data.MORA_PITCH
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/mora_pitch?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(accent_phrases_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_mora_pitch")
 
 
 ## Checks if characters in the engine can morph for a specified style.
 ## [param base_style_ids] is an array of base style ids that can morph.
 func post_morphable_targets(base_style_ids: PackedInt32Array) -> void:
-	query = Data.Schemas.MORPHABLE_TARGETS
+	query = Data.MORPHABLE_TARGETS
 	var endpoint: String = url + "/morphable_targets"
 	var request_body: String = JSON.stringify(base_style_ids)
 	var error: int = request(endpoint, [headers["header"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_morphable_targets")
 
 
 ## Synthesizes the data from audio query. Receives a PackedByteArray after request_completed.
 ## [param multi_audio_query_data] is an Array of multiple AudioQuery to synthesize speech from.
 func post_multi_synthesis(multi_audio_query_data: Array) -> void:
-	query = Data.Schemas.MULTI_SYNTHESIS
+	query = Data.MULTI_SYNTHESIS
 	var params: Dictionary = { "speaker": speaker }
 	var endpoint: String = url + "/multi_synthesis?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(multi_audio_query_data)
 	var error: int = request(endpoint, [headers["header"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_multi_synthesis")
 
 
 ## Obtains the initial values ​​for the query used for singing voice synthesis.
 ## [param speaker_id] is the id of the speaker that will talk.
 ## [param score_data] is the returned data from Score.
 func post_sing_frame_audio_query(speaker_id: int, score_data: Dictionary) -> void:
-	query = Data.Schemas.SING_FRAME_AUDIO_QUERY
+	query = Data.SING_FRAME_AUDIO_QUERY
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/sing_frame_audio_query?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify(score_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_sing_frame_audio_query")
 
 
 ## Get the basic frequency for each frame from queries for sheet music and singing voice synthesis.
@@ -275,12 +275,12 @@ func post_sing_frame_audio_query(speaker_id: int, score_data: Dictionary) -> voi
 ## [param score_data] is the returned data from Score.
 ## [param frame_audio_query_data] is the returned data from FrameAudioQuery.
 func post_sing_frame_f0(speaker_id: int, score_data: Dictionary, frame_audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.SING_FRAME_F0
+	query = Data.SING_FRAME_F0
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/sing_frame_f0?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify({ "score": score_data, "frame_audio_query": frame_audio_query_data })
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_sing_frame_f0")
 
 
 ## Get per-frame volume from queries for sheet music and vocal synthesis
@@ -288,12 +288,12 @@ func post_sing_frame_f0(speaker_id: int, score_data: Dictionary, frame_audio_que
 ## [param score_data] is the returned data from Score.
 ## [param frame_audio_query_data] is the returned data from FrameAudioQuery.
 func post_sing_frame_volume(speaker_id: int, score_data: Dictionary, frame_audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.SING_FRAME_VOLUME
+	query = Data.SING_FRAME_VOLUME
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/sing_frame_volume?speaker={speaker}".format(params)
 	var request_body: String = JSON.stringify({ "score": score_data, "frame_audio_query": frame_audio_query_data })
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_sing_frame_volume")
 
 
 ## Synthesize voice in two specified styles and obtain a voice morphed at a specified ratio.
@@ -302,12 +302,12 @@ func post_sing_frame_volume(speaker_id: int, score_data: Dictionary, frame_audio
 ## [param morph_rate] is the rate of morph from 0 to 1.
 ## [param audio_query_data] is the data to synthesize speech with.
 func post_synthesis_morphing(base_speaker: int, target_speaker: int, morph_rate: float, audio_query_data: Dictionary) -> void:
-	query = Data.Schemas.SYNTHESIS_MORPHING
+	query = Data.SYNTHESIS_MORPHING
 	var params: Dictionary = { "base_speaker ": base_speaker, "target_speaker": target_speaker, "morph_rate": morph_rate }
 	var endpoint: String = url + "/synthesis_morphing?base_speaker={base_speaker}&target_speaker={target_speaker}&morph_rate={morph_rate}".format(params)
 	var request_body: String = JSON.stringify(audio_query_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_synthesis_morphing")
 
 
 ## Opens the portal to the default browser if listening to the host and port.
@@ -323,58 +323,58 @@ func open_portal() -> void:
 ## Merge multiple WAV data encoded with base64 into one.
 ## [param waves] are the multiple WAV data encoded with base64.
 func post_connect_waves(waves: PackedStringArray) -> void:
-	query = Data.Schemas.CONNECT_WAVES
+	query = Data.CONNECT_WAVES
 	var endpoint: String = url + "/connect_waves"
 	var request_body: String = JSON.stringify(waves)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_connect_waves")
 
 
 ## Checks whether the text follows AquesTalk wind transcription. If you do not follow this, error would occur.
 ## [param text] is the text to validate kana from.
 func post_validate_kana(text: String) -> void:
-	query = Data.Schemas.VALIDATE_KANA
+	query = Data.VALIDATE_KANA
 	var params: Dictionary = { "text": text.uri_encode() }
 	var endpoint: String = url + "/validate_kana?text={text}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_validate_kana")
 
 
 ## Initialize the specified style. Other APIs can be used without running, but the initial runtime may take some time.
 ## [param speaker_id] is the id of the speaker that will talk.
 ## [param skip_reinit] to skip reinitializing styles that have already been initialized.
 func post_initialize_speaker(speaker_id: int, skip_reinit: bool = false) -> void:
-	query = Data.Schemas.INITIALIZE_SPEAKER
+	query = Data.INITIALIZE_SPEAKER
 	var params: Dictionary = { "speaker": speaker_id, "skip_reinit": skip_reinit }
 	var endpoint: String = url + "/initialize_speaker?speaker={speaker}&skip_reinit={skip_reinit}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "post_initialize_speaker")
 
 
 ## Returns whether the specified style has been initialized.
 ## [param speaker_id] is the id of the speaker that will talk.
 func is_initialized_speaker(speaker_id: int) -> void:
-	query = Data.Schemas.IS_INITIALIZED_SPEAKER
+	query = Data.IS_INITIALIZED_SPEAKER
 	var params: Dictionary = { "speaker": speaker_id }
 	var endpoint: String = url + "/is_initialized_speaker?speaker={speaker}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "is_initialized_speaker")
 
 
 ## Get a list of supported devices.
 func get_supported_devices() -> void:
-	query = Data.Schemas.SUPPORTED_DEVICES
+	query = Data.SUPPORTED_DEVICES
 	var endpoint: String = url + "/supported_devices"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_supported_devices")
 
 
 ## Get the preset settings used by the engine.
 func get_presets() -> void:
-	query = Data.Schemas.PRESETS
+	query = Data.PRESETS
 	var endpoint: String = url + "/presets"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_presets")
 
 
 ## Add a new preset.
@@ -391,7 +391,7 @@ func get_presets() -> void:
 ## [param pause_length]
 ## [param pause_length_scale]
 func add_preset(id: int, _name: String, speaker_uuid: String, style_id: int, _speed_scale: float, _pitch_scale: float, _intonation_scale: float, _volume_scale: float, _pre_phoneme_length: float, _post_phoneme_length: float, pause_length: float, pause_length_scale: float) -> void:
-	query = Data.Schemas.ADD_PRESET
+	query = Data.ADD_PRESET
 	var endpoint: String = url + "/add_preset"
 	var request_body: String = JSON.stringify({
 		"id": id,
@@ -408,7 +408,7 @@ func add_preset(id: int, _name: String, speaker_uuid: String, style_id: int, _sp
 		"pauseLengthScale": pause_length_scale
 	})
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "add_preset")
 
 
 ## Update existing presets.
@@ -425,7 +425,7 @@ func add_preset(id: int, _name: String, speaker_uuid: String, style_id: int, _sp
 ## [param pause_length]
 ## [param pause_length_scale]
 func update_preset(id: int, _name: String, speaker_uuid: String, style_id: int, _speed_scale: float, _pitch_scale: float, _intonation_scale: float, _volume_scale: float, _pre_phoneme_length: float, _post_phoneme_length: float, pause_length: float, pause_length_scale: float) -> void:
-	query = Data.Schemas.UPDATE_PRESET
+	query = Data.UPDATE_PRESET
 	var endpoint: String = url + "/update_preset"
 	var request_body: String = JSON.stringify({
 		"id": id,
@@ -442,80 +442,80 @@ func update_preset(id: int, _name: String, speaker_uuid: String, style_id: int, 
 		"pauseLengthScale": pause_length_scale
 	})
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "update_preset")
 
 
 ## Delete existing presets.
 ## [param id] is the id of the preset to delete.
 func delete_preset(id: int) -> void:
-	query = Data.Schemas.DELETE_PRESET
+	query = Data.DELETE_PRESET
 	var params: Dictionary = { "id": id }
 	var endpoint: String = url + "/delete_preset?id={id}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "delete_preset")
 
 
 ## Returns information about the speaking character specified by UUID. Images and audio are returned in the format specified by the resource_format.
 ## [param speaker_uuid] is the UUID of the speaker.
 ## [param resource_format] is the format of the resource. Available values: base64, url.
 func get_speaker_info(speaker_uuid: String, resource_format: String = "base64") -> void:
-	query = Data.Schemas.SPEAKER_INFO
+	query = Data.SPEAKER_INFO
 	var params: Dictionary = { "speaker_uuid": speaker_uuid, "resource_format": resource_format }
 	var endpoint: String = url + "/speaker_info?speaker_uuid={speaker_uuid}&resource_format={resource_format}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_speaker_info")
 
 
 ## Returns a list of singable characters.
 func get_singers() -> void:
-	query = Data.Schemas.SINGERS
+	query = Data.SINGERS
 	var endpoint: String = url + "/singers"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_singers")
 
 
 ## Returns information about the singable character specified by UUID. Images and audio are returned in the format specified by the resource_format.
 ## [param speaker_uuid] is the UUID of the speaker.
 ## [param resource_format] is the format of the resource. Available values: base64, url.
 func get_singer_info(speaker_uuid: String, resource_format: String = "base64") -> void:
-	query = Data.Schemas.SINGER_INFO
+	query = Data.SINGER_INFO
 	var params: Dictionary = { "speaker_uuid": speaker_uuid, "resource_format": resource_format }
 	var endpoint: String = url + "/singer_info?speaker_uuid={speaker_uuid}&resource_format={resource_format}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_singer_info")
 
 
 ## Get the engine version.
 func get_version() -> void:
-	query = Data.Schemas.VERSION
+	query = Data.VERSION
 	var endpoint: String = url + "/version"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_version")
 
 
 ## Get a list of available core versions.
 func get_core_versions() -> void:
-	query = Data.Schemas.CORE_VERSIONS
+	query = Data.CORE_VERSIONS
 	var endpoint: String = url + "/core_versions"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_core_versions")
 
 
 ## Get the engine manifesto.
 func get_engine_manifest() -> void:
-	query = Data.Schemas.ENGINE_MANIFEST
+	query = Data.ENGINE_MANIFEST
 	var endpoint: String = url + "/engine_manifest"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_engine_manifest")
 #endregion
 
 #region VOICEVOX User Dictionary
 ## Returns a list of words registered in the user dictionary. The surface form of words returns normalized forms.
 func get_user_dict() -> void:
-	query = Data.Schemas.USER_DICT
+	query = Data.USER_DICT
 	var endpoint: String = url + "/user_dict"
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_GET)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "get_user_dict")
 
 
 ## Add words to the user dictionary.
@@ -525,11 +525,11 @@ func get_user_dict() -> void:
 ## [param word_type] available values: PROPER_NOUN, COMMON_NOUN, VERB, ADJECTIVE, SUFFIX
 ## [param priority] is a range of integers from 0 to 10). The higher the number, the higher the priority. It is recommended to specify values from 1 to 9.
 func add_user_dict_word(surface: String, pronunciation: String, accent_type: int, word_type: String = "", priority: int = 0) -> void:
-	query = Data.Schemas.ADD_USER_DICT
+	query = Data.ADD_USER_DICT
 	var params: Dictionary = { "surface": surface, "pronunciation": pronunciation, "accent_type": accent_type, "word_type": word_type, "priority": priority }
 	var endpoint: String = url + "/user_dict_word?surface={surface}&pronunciation={pronunciation}&accent_type={accent_type}&word_type={word_type}&priority={priority}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "add_user_dict_word")
 
 
 ## Update words in the user dictionary.
@@ -540,32 +540,32 @@ func add_user_dict_word(surface: String, pronunciation: String, accent_type: int
 ## [param word_type] available values: PROPER_NOUN, COMMON_NOUN, VERB, ADJECTIVE, SUFFIX
 ## [param priority] is a range of integers from 0 to 10). The higher the number, the higher the priority. It is recommended to specify values from 1 to 9.
 func update_user_dict_word(word_uuid: String, surface: String, pronunciation: String, accent_type: int, word_type: String = "", priority: int = 0) -> void:
-	query = Data.Schemas.UPDATE_USER_DICT
+	query = Data.UPDATE_USER_DICT
 	var params: Dictionary = { "surface": surface, "pronunciation": pronunciation, "accent_type": accent_type, "word_type": word_type, "priority": priority, "word_uuid": word_uuid }
 	var endpoint: String = url + "/user_dict_word/{word_uuid}?surface={surface}&pronunciation={pronunciation}&accent_type={accent_type}&word_type={word_type}&priority={priority}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_PUT)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "update_user_dict_word")
 
 
 ## Delete words in the user dictionary.
 ## [param word_uuid] is the UUID of the word to delete.
 func delete_user_dict_word(word_uuid: String) -> void:
-	query = Data.Schemas.DELETE_USER_DICT
+	query = Data.DELETE_USER_DICT
 	var params: Dictionary = { "word_uuid": word_uuid }
 	var endpoint: String = url + "/user_dict_word/{word_uuid}".format(params)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_DELETE)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "delete_user_dict_word")
 
 
 ## Import other user dictionaries.
 ## [param override] refers to whether overwrite user entries if there are duplicates.
 func import_user_dict(override: bool, import_dict_data: Dictionary) -> void:
-	query = Data.Schemas.IMPORT_USER_DICT
+	query = Data.IMPORT_USER_DICT
 	var params: Dictionary = { "override": override }
 	var endpoint: String = url + "/import_user_dict?override={override}".format(params)
 	var request_body: String = JSON.stringify(import_dict_data)
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "import_user_dict")
 #endregion
 
 
@@ -582,11 +582,11 @@ func open_settings() -> void:
 ## [param cors_policy_mode] either 'all' or 'localapps'. 'localapps' limits resource sharing policies between origins to those related to app://. and localhost, while 'all' allow everything. Please use this service with an understanding of the risks. Other origins can be added using the [param allow_origin] option.
 ## [param allow_origin] specify the allowed origins. By dividing spaces into sections, you can specify multiple items.
 func update_settings(cors_policy_mode: String, allow_origin: String) -> void:
-	query = Data.Schemas.UPDATE_SETTINGS
+	query = Data.UPDATE_SETTINGS
 	var endpoint: String = url + "/setting"
 	var request_body: String = JSON.stringify({ "cors_policy_mode": cors_policy_mode, "allow_origin": allow_origin })
 	var error: int = request(endpoint, [headers["accept"]], HTTPClient.METHOD_POST, request_body)
-	if print_stat == true: _print_debug_stat(error, find_key(Data.Schemas, query).to_lower())
+	if print_stat == true: _print_debug_stat(error, "update_settings")
 #endregion
 
 
@@ -601,11 +601,11 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 		if print_response == true: print("[color=green]✓[/color] HTTP request response code: %s\n" % find_key(get_native_enum_dict("HTTPClient", "ResponseCode"), response_code))
 
 		match query:
-			Data.Schemas.SPEAKERS:
+			Data.SPEAKERS:
 				data = _parse_JSON(body)
 				speakers.set_data(data)
 
-			Data.Schemas.AUDIO_QUERY:
+			Data.AUDIO_QUERY:
 				data = _parse_JSON(body)
 				audio_query.set_data(
 					data["accent_phrases"],
@@ -622,22 +622,22 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 					volume_scale
 				)
 
-			Data.Schemas.SYNTHESIS:
+			Data.SYNTHESIS:
 				_play_WAV_file(body)
 
-			Data.Schemas.ACCENT_PHRASES:
+			Data.ACCENT_PHRASES:
 				data = _parse_JSON(body)
 				accent_phrases.set_data(data)
 
-			Data.Schemas.ADD_PRESET:
+			Data.ADD_PRESET:
 				data = _parse_JSON(body)
 				added_preset.set_data(data)
 
-			Data.Schemas.ADD_USER_DICT:
+			Data.ADD_USER_DICT:
 				data = _parse_JSON(body)
 				added_user_dict.set_data(data)
 
-			Data.Schemas.AUDIO_QUERY_FROM_PRESET:
+			Data.AUDIO_QUERY_FROM_PRESET:
 				data = _parse_JSON(body)
 				audio_query_from_preset.set_data(
 					data["accent_phrases"],
@@ -654,55 +654,55 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 					data["kana"]
 				)
 
-			Data.Schemas.CANCELLABLE_SYNTHESIS:
+			Data.CANCELLABLE_SYNTHESIS:
 				_play_WAV_file(body)
 
-			Data.Schemas.CORE_VERSIONS:
+			Data.CORE_VERSIONS:
 				data = _parse_JSON(body)
 				core_versions.set_data(data)
 
-			Data.Schemas.CONNECT_WAVES:
+			Data.CONNECT_WAVES:
 				_play_WAV_file(body)
 
-			Data.Schemas.ENGINE_MANIFEST:
+			Data.ENGINE_MANIFEST:
 				data = _parse_JSON(body)
 				engine_manifest.set_data(data)
 
-			Data.Schemas.FRAME_SYNTHESIS:
+			Data.FRAME_SYNTHESIS:
 				_play_WAV_file(body)
 
-			Data.Schemas.IS_INITIALIZED_SPEAKER:
+			Data.IS_INITIALIZED_SPEAKER:
 				data = _parse_JSON(body)
 				initialized_speaker.set_data(data)
 
-			Data.Schemas.MORA_DATA:
+			Data.MORA_DATA:
 				data = _parse_JSON(body)
 				mora.set_data(data)
 
-			Data.Schemas.MORA_LENGTH:
+			Data.MORA_LENGTH:
 				data = _parse_JSON(body)
 				mora_length.set_data(data)
 
-			Data.Schemas.MORA_PITCH:
+			Data.MORA_PITCH:
 				data = _parse_JSON(body)
 				mora_pitch.set_data(data)
 
-			Data.Schemas.MORPHABLE_TARGETS:
+			Data.MORPHABLE_TARGETS:
 				data = _parse_JSON(body)
 				morphable_targets.set_data(data)
 
-			Data.Schemas.MULTI_SYNTHESIS:
+			Data.MULTI_SYNTHESIS:
 				_play_WAV_file(body)
 
-			Data.Schemas.PRESETS:
+			Data.PRESETS:
 				data = _parse_JSON(body)
 				presets.set_data(data)
 
-			Data.Schemas.SCORE:
+			Data.SCORE:
 				data = _parse_JSON(body)
 				score.set_data(data)
 
-			Data.Schemas.SING_FRAME_AUDIO_QUERY:
+			Data.SING_FRAME_AUDIO_QUERY:
 				data = _parse_JSON(body)
 				frame_audio_query.set_data(
 					data["f0"],
@@ -713,46 +713,46 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 					data["outputStereo"]
 				)
 
-			Data.Schemas.SING_FRAME_F0:
+			Data.SING_FRAME_F0:
 				data = _parse_JSON(body)
 				sing_frame_f0.set_data(data)
 
-			Data.Schemas.SING_FRAME_VOLUME:
+			Data.SING_FRAME_VOLUME:
 				data = _parse_JSON(body)
 				sing_frame_volume.set_data(data)
 
-			Data.Schemas.SINGERS:
+			Data.SINGERS:
 				data = _parse_JSON(body)
 				singers.set_data(data)
 
-			Data.Schemas.SINGER_INFO:
+			Data.SINGER_INFO:
 				data = _parse_JSON(body)
 				singer_info.set_data(data)
 
-			Data.Schemas.SPEAKER_INFO:
+			Data.SPEAKER_INFO:
 				data = _parse_JSON(body)
 				speaker_info.set_data(data)
 
-			Data.Schemas.SUPPORTED_DEVICES:
+			Data.SUPPORTED_DEVICES:
 				data = _parse_JSON(body)
 				supported_devices_info.set_data(data)
 
-			Data.Schemas.SYNTHESIS_MORPHING:
+			Data.SYNTHESIS_MORPHING:
 				_play_WAV_file(body)
 
-			Data.Schemas.UPDATE_PRESET:
+			Data.UPDATE_PRESET:
 				data = _parse_JSON(body)
 				updated_preset.set_data(data)
 
-			Data.Schemas.USER_DICT:
+			Data.USER_DICT:
 				data = _parse_JSON(body)
 				user_dict.set_data(data)
 
-			Data.Schemas.VALIDATE_KANA:
+			Data.VALIDATE_KANA:
 				data = _parse_JSON(body)
 				validate_kana.set_data(data)
 
-			Data.Schemas.VERSION:
+			Data.VERSION:
 				data = _parse_JSON(body)
 				version.set_data(data)
 
@@ -761,14 +761,14 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 			print("[color=red]❌[/color] HTTP request response code: %s\n" % find_key(get_native_enum_dict("HTTPClient", "ResponseCode"), response_code))
 		if response_code == HTTPClient.RESPONSE_NO_CONTENT:
 			match query:
-				Data.Schemas.DELETE_PRESET: print("Deleted preset. No content to receive.")
-				Data.Schemas.DELETE_USER_DICT: print("Deleted word in user dictionary. No content to receive.")
-				Data.Schemas.IMPORT_USER_DICT: print("Imported user dictionary. No content to receive.")
-				Data.Schemas.INITIALIZE_SPEAKER: print("Initialized speaker. No content to receive.")
-				Data.Schemas.UPDATE_SETTINGS: print("Updated engine settings (CORS Policy Mode & Allow Origin). No content to receive.")
-				Data.Schemas.UPDATE_USER_DICT: print("Updated word in user dictionary. No content to receive.")
+				Data.DELETE_PRESET: print("Deleted preset. No content to receive.")
+				Data.DELETE_USER_DICT: print("Deleted word in user dictionary. No content to receive.")
+				Data.IMPORT_USER_DICT: print("Imported user dictionary. No content to receive.")
+				Data.INITIALIZE_SPEAKER: print("Initialized speaker. No content to receive.")
+				Data.UPDATE_SETTINGS: print("Updated engine settings (CORS Policy Mode & Allow Origin). No content to receive.")
+				Data.UPDATE_USER_DICT: print("Updated word in user dictionary. No content to receive.")
 		if response_code == HTTPClient.RESPONSE_BAD_REQUEST:			
-			if query == Data.Schemas.VALIDATE_KANA:
+			if query == Data.VALIDATE_KANA:
 				data = _parse_JSON(body)
 				parse_kana_bad_request.set_data(data)
 		elif response_code == HTTPClient.RESPONSE_UNPROCESSABLE_ENTITY:	

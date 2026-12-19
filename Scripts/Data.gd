@@ -2,7 +2,7 @@ class_name Data extends Resource
 ## The type of data a query requests e.g. Synthesis, Audio Query, Version, etc.
 
 
-enum Schemas {
+enum {
 	ACCENT_PHRASES,
 	ADD_PRESET,
 	ADD_USER_DICT,
